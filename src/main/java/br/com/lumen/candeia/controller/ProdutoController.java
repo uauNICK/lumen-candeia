@@ -3,6 +3,7 @@ package br.com.lumen.candeia.controller;
 import br.com.lumen.candeia.dto.ProdutoRequest;
 import br.com.lumen.candeia.model.Produto;
 import br.com.lumen.candeia.service.ProdutoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ public class ProdutoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Produto criar(@RequestBody ProdutoRequest request) {
+    public Produto criar(@Valid @RequestBody ProdutoRequest request) {
         return service.criar(request);
     }
     @PostMapping("/{id}/saida")
