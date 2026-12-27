@@ -48,7 +48,14 @@ public class ProdutoService {
                 categoria
         );
 
-        return repository.save(produto);
+        Produto salvo = repository.save(produto);
+
+        if (request.quantidade() > 0) {
+            movimentacaoRepository.save(
+                    new Movimentacao(salvo, TipoMovimentacao.ENTRADA, request.quantidade()));
+        }
+
+        return salvo;
     }
     @Transactional
     public Produto registrarSaida(Long id, int quantidade) {
