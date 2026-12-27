@@ -8,9 +8,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(CategoriaJaExistenteException.class)
-    public ResponseEntity<String> categoriaJaExistente(CategoriaJaExistenteException e) {
-        // retorne status 409 com a mensagem da exceção
+    @ExceptionHandler({CategoriaJaExistenteException.class, SkuJaExisteException.class})
+    public ResponseEntity<String> conflito(RuntimeException e) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
+
+    @ExceptionHandler(CategoriaNaoEncontradaException.class)
+    public ResponseEntity<String> naoEncontrado(CategoriaNaoEncontradaException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
     }
 }

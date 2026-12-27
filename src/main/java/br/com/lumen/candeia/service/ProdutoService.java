@@ -1,0 +1,43 @@
+package br.com.lumen.candeia.service;
+
+import br.com.lumen.candeia.dto.ProdutoRequest;
+import br.com.lumen.candeia.exception.CategoriaNaoEncontradaException;
+import br.com.lumen.candeia.exception.SkuJaExisteException;
+import br.com.lumen.candeia.model.Categoria;
+import br.com.lumen.candeia.model.Produto;
+import br.com.lumen.candeia.repository.CategoriaRepository;
+import br.com.lumen.candeia.repository.ProdutoRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ProdutoService {
+
+    private final ProdutoRepository repository;
+    private final CategoriaRepository categoriaRepository;
+
+    public ProdutoService(ProdutoRepository repository,
+                          CategoriaRepository categoriaRepository) {
+        this.repository = repository;
+        this.categoriaRepository = categoriaRepository;
+    }
+
+    public Produto criar(ProdutoRequest request) {
+        if (repository.existsBySku(request.sku())) {
+            throw new SkuJaExisteException();
+        }
+
+        Categoria categoria = categoriaRepository.findById(request.categoriaId())
+                .orElseThrow(() -> new CategoriaNaoEncontradaException());
+
+        Produto produto = new Produto(
+                request.nome(),
+                request.sku(),
+                request.preco(),
+                request.quantidade(),
+                request.estoqueMinimo(),
+                categoria
+        );
+
+        return repository.save(produto);
+    }
+}
