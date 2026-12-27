@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/categorias")
 public class CategoriaController {
@@ -21,5 +23,10 @@ public class CategoriaController {
     public Categoria criar(@RequestBody @Valid Categoria categoria) {
         // chame o service e retorne o resultado
         return service.criar(categoria);
+    }
+    @GetMapping
+    public List<Categoria> listar() {
+        // chame o service
+        return service.listar();
     }
 }

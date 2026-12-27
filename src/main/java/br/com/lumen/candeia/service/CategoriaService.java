@@ -4,6 +4,8 @@ import br.com.lumen.candeia.model.Categoria;
 import br.com.lumen.candeia.repository.CategoriaRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class CategoriaService {
 
@@ -20,5 +22,9 @@ public class CategoriaService {
         }
         // 2. salve e retorne a categoria
         return repository.save(categoria);
+    }
+    public List<Categoria> listar() {
+        // busque todas as categorias
+        return repository.findAll();
     }
 }
