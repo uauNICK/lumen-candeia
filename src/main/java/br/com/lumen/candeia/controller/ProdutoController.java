@@ -6,6 +6,8 @@ import br.com.lumen.candeia.service.ProdutoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/produtos")
 public class ProdutoController {
@@ -28,5 +30,10 @@ public class ProdutoController {
     @PostMapping("/{id}/entrada")
     public Produto registrarEntrada(@PathVariable Long id, @RequestParam int quantidade) {
         return service.registrarEntrada(id, quantidade);
+    }
+
+    @GetMapping
+    public List<Produto> listar() {
+        return service.listar();
     }
 }

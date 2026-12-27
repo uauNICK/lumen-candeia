@@ -11,6 +11,8 @@ import br.com.lumen.candeia.repository.ProdutoRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ProdutoService {
 
@@ -55,5 +57,9 @@ public class ProdutoService {
                 .orElseThrow(() -> new ProdutoNaoEncontradoException());
         produto.reporEstoque(quantidade);
         return produto;
+    }
+    // CategoriaService
+    public List<Produto> listar() {
+        return repository.findAll();
     }
 }
