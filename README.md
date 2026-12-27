@@ -31,8 +31,7 @@ CREATE DATABASE lumen_candeia;
 ```bash
 git clone https://github.com/uauNICK/lumen-candeia.git
 cd lumen-candeia
-./mvnw spring-boot:run     # se o projeto usa Maven (tem pom.xml)
-./gradlew bootRun          # se o projeto usa Gradle (tem build.gradle)
+./mvnw spring-boot:run     
 ```
 
 A API sobe em `http://localhost:8080`.
