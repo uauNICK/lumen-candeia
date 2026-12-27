@@ -1,12 +1,15 @@
 package br.com.lumen.candeia.service;
 
 import br.com.lumen.candeia.dto.ProdutoRequest;
+import br.com.lumen.candeia.enums.TipoMovimentacao;
 import br.com.lumen.candeia.exception.CategoriaNaoEncontradaException;
 import br.com.lumen.candeia.exception.ProdutoNaoEncontradoException;
 import br.com.lumen.candeia.exception.SkuJaExisteException;
 import br.com.lumen.candeia.model.Categoria;
+import br.com.lumen.candeia.model.Movimentacao;
 import br.com.lumen.candeia.model.Produto;
 import br.com.lumen.candeia.repository.CategoriaRepository;
+import br.com.lumen.candeia.repository.MovimentacaoRepository;
 import br.com.lumen.candeia.repository.ProdutoRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -18,11 +21,14 @@ public class ProdutoService {
 
     private final ProdutoRepository repository;
     private final CategoriaRepository categoriaRepository;
+    private final MovimentacaoRepository movimentacaoRepository;
 
     public ProdutoService(ProdutoRepository repository,
-                          CategoriaRepository categoriaRepository) {
+                          CategoriaRepository categoriaRepository,
+                          MovimentacaoRepository movimentacaoRepository) {
         this.repository = repository;
         this.categoriaRepository = categoriaRepository;
+        this.movimentacaoRepository = movimentacaoRepository;
     }
 
     public Produto criar(ProdutoRequest request) {
@@ -49,6 +55,7 @@ public class ProdutoService {
         Produto produto = repository.findById(id)
                 .orElseThrow(() -> new ProdutoNaoEncontradoException());
         produto.baixarEstoque(quantidade);
+        movimentacaoRepository.save(new Movimentacao(produto, TipoMovimentacao.SAIDA, quantidade));
         return produto;
     }
     @Transactional
@@ -56,9 +63,9 @@ public class ProdutoService {
         Produto produto = repository.findById(id)
                 .orElseThrow(() -> new ProdutoNaoEncontradoException());
         produto.reporEstoque(quantidade);
+        movimentacaoRepository.save(new Movimentacao(produto, TipoMovimentacao.ENTRADA, quantidade));
         return produto;
     }
-    // CategoriaService
     public List<Produto> listar() {
         return repository.findAll();
     }
