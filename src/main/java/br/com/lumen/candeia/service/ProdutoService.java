@@ -49,4 +49,11 @@ public class ProdutoService {
         produto.baixarEstoque(quantidade);
         return produto;
     }
+    @Transactional
+    public Produto registrarEntrada(Long id, int quantidade) {
+        Produto produto = repository.findById(id)
+                .orElseThrow(() -> new ProdutoNaoEncontradoException());
+        produto.reporEstoque(quantidade);
+        return produto;
+    }
 }

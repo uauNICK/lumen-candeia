@@ -25,4 +25,8 @@ public class ProdutoController {
     public Produto registrarSaida(@PathVariable Long id, @RequestParam int quantidade) {
         return service.registrarSaida(id, quantidade);
     }
+    @PostMapping("/{id}/entrada")
+    public Produto registrarEntrada(@PathVariable Long id, @RequestParam int quantidade) {
+        return service.registrarEntrada(id, quantidade);
+    }
 }

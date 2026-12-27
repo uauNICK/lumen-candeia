@@ -72,4 +72,10 @@ public class Produto {
         }
         this.quantidade -= valor;
     }
+        public void reporEstoque(int valor) {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("Valor para repor estoque deve ser maior que zero.");
+        }
+        this.quantidade += valor;
+    }
 }
