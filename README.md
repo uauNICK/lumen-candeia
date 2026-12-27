@@ -12,11 +12,21 @@ API REST para gerenciamento de estoque. Controla o que entra, o que sai, quando 
 
 ## Tecnologias
 
-Java 25, Spring Boot 4, Spring Data JPA, H2 (em memória), Bean Validation, Lombok e JUnit.
+Java 25, Spring Boot 4, Spring Data JPA, PostgreSQL, H2 (testes), Bean Validation, Lombok e JUnit.
 
 ## Como executar
 
-Pré-requisito: JDK 25.
+Pré-requisitos: JDK 25 e PostgreSQL.
+
+1. Crie o banco:
+
+```sql
+CREATE DATABASE lumen_candeia;
+```
+
+2. Defina a variável de ambiente `DB_PASSWORD` com a senha do usuário `postgres`.
+
+3. Baixe e execute:
 
 ```bash
 git clone https://github.com/uauNICK/lumen-candeia.git
@@ -25,7 +35,7 @@ cd lumen-candeia
 ./gradlew bootRun          # se o projeto usa Gradle (tem build.gradle)
 ```
 
-A API sobe em `http://localhost:8080`. Os dados são apagados ao reiniciar.
+A API sobe em `http://localhost:8080`.
 
 ## Endpoints
 
@@ -45,8 +55,7 @@ Se duas saídas disputam a última unidade, apenas uma é aceita. O teste `Venda
 
 ## Próximos passos
 
-- Registrar o estoque inicial no histórico
-- PostgreSQL com Flyway
+- Flyway
 - Documentação com Swagger
 - Docker
 - Autenticação com Spring Security
