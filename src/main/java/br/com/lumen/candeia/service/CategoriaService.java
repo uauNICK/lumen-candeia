@@ -1,5 +1,6 @@
 package br.com.lumen.candeia.service;
 
+import br.com.lumen.candeia.exception.CategoriaJaExistenteException;
 import br.com.lumen.candeia.model.Categoria;
 import br.com.lumen.candeia.repository.CategoriaRepository;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,7 @@ public class CategoriaService {
     public Categoria criar(Categoria categoria) {
         // 1. se já existir uma categoria com esse nome, lance uma exceção
         if (repository.existsByNome(categoria.getNome())) {
-            throw new IllegalArgumentException("Categoria com esse nome já existe.");
+            throw new CategoriaJaExistenteException();
         }
         // 2. salve e retorne a categoria
         return repository.save(categoria);
