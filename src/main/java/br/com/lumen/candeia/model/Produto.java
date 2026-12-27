@@ -1,5 +1,6 @@
 package br.com.lumen.candeia.model;
 
+import br.com.lumen.candeia.exception.EstoqueInsuficienteException;
 import jakarta.persistence.*;
 import lombok.Getter;
 
@@ -67,7 +68,7 @@ public class Produto {
             throw new IllegalArgumentException("Valor para baixar estoque deve ser maior que zero.");
         }
         if (quantidade < valor) {
-            throw new IllegalArgumentException("Quantidade insuficiente em estoque.");
+            throw new EstoqueInsuficienteException();
         }
         this.quantidade -= valor;
     }

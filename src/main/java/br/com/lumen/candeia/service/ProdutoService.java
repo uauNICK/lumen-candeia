@@ -2,11 +2,13 @@ package br.com.lumen.candeia.service;
 
 import br.com.lumen.candeia.dto.ProdutoRequest;
 import br.com.lumen.candeia.exception.CategoriaNaoEncontradaException;
+import br.com.lumen.candeia.exception.ProdutoNaoEncontradoException;
 import br.com.lumen.candeia.exception.SkuJaExisteException;
 import br.com.lumen.candeia.model.Categoria;
 import br.com.lumen.candeia.model.Produto;
 import br.com.lumen.candeia.repository.CategoriaRepository;
 import br.com.lumen.candeia.repository.ProdutoRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -39,5 +41,12 @@ public class ProdutoService {
         );
 
         return repository.save(produto);
+    }
+    @Transactional
+    public Produto registrarSaida(Long id, int quantidade) {
+        Produto produto = repository.findById(id)
+                .orElseThrow(() -> new ProdutoNaoEncontradoException());
+        produto.baixarEstoque(quantidade);
+        return produto;
     }
 }

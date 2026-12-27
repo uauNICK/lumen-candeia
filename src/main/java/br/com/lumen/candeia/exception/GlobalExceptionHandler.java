@@ -17,4 +17,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> naoEncontrado(CategoriaNaoEncontradaException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
     }
+    @ExceptionHandler(EstoqueInsuficienteException.class)
+    public ResponseEntity<String> estoqueInsuficiente(EstoqueInsuficienteException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
+
+    @ExceptionHandler(ProdutoNaoEncontradoException.class)
+    public ResponseEntity<String> produtoNaoEncontrado(ProdutoNaoEncontradoException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
 }

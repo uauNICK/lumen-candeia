@@ -21,4 +21,8 @@ public class ProdutoController {
     public Produto criar(@RequestBody ProdutoRequest request) {
         return service.criar(request);
     }
+    @PostMapping("/{id}/saida")
+    public Produto registrarSaida(@PathVariable Long id, @RequestParam int quantidade) {
+        return service.registrarSaida(id, quantidade);
+    }
 }
